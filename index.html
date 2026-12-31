@@ -21,9 +21,9 @@
     --surface-2: #1b1b26;
     --text: #f3f3f7;
     --muted: #a2a2b2;
-    --accent: #9d86ff;
-    --accent-2: #36d1f0;
-    --accent-soft: rgba(157, 134, 255, 0.16);
+    --accent: #34d399;
+    --accent-2: #fbbf24;
+    --accent-soft: rgba(52, 211, 153, 0.14);
     --border: #2a2a36;
     --shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.7);
     --radius: 18px;
@@ -35,9 +35,9 @@
     --surface-2: #f2f2f6;
     --text: #13131a;
     --muted: #5d5d6b;
-    --accent: #6d4aff;
-    --accent-2: #00b4d8;
-    --accent-soft: rgba(109, 74, 255, 0.12);
+    --accent: #059669;
+    --accent-2: #d97706;
+    --accent-soft: rgba(5, 150, 105, 0.12);
     --border: #e3e3ea;
     --shadow: 0 10px 30px -12px rgba(20, 20, 40, 0.18);
     color-scheme: light;
@@ -90,7 +90,8 @@
   section { padding: 96px 0; position: relative; }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
-    color: var(--accent); font-weight: 700; font-size: 0.8rem;
+    color: var(--accent); font-weight: 700; font-size: 0.78rem;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
     text-transform: uppercase; letter-spacing: 0.12em;
   }
   .eyebrow::before { content: ""; width: 24px; height: 2px; background: currentColor; border-radius: 2px; }
@@ -130,7 +131,7 @@
     transition: transform .2s, box-shadow .2s, background .2s;
   }
   .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-  .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  .btn.primary { background: var(--accent); color: #04130d; border-color: transparent; font-weight: 700; }
   .btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
 
   .stats {
@@ -278,6 +279,23 @@
   .hero .btns { animation-delay: .24s; }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
+  /* How I work */
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .principle {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px; position: relative; overflow: hidden;
+  }
+  .principle::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+  .principle .num {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: var(--accent-2); font-weight: 700; font-size: 0.9rem;
+  }
+  .principle h3 { font-size: 1.25rem; margin: 10px 0 8px; letter-spacing: -0.01em; }
+  .principle p { color: var(--muted); }
+
   /* Responsive */
   @media (max-width: 900px) {
     .hero-grid, .about-grid, .contact-card { grid-template-columns: 1fr; }
@@ -326,7 +344,7 @@
     <div class="hero-grid">
       <div>
         <div class="eyebrow">Software Developer · Python · Java · Selenium</div>
-        <h1>Hi, I'm Kishore M.<br><span class="grad">I build things and check they work.</span></h1>
+        <h1>Kishore M.<br><span class="grad">I build software, then I test it until it holds up.</span></h1>
         <p class="lead">2026 Computer Science graduate from Chennai, looking for entry-level software developer and automation testing roles.</p>
         <div class="btns">
           <a class="btn primary" href="#work">View my work →</a>
@@ -368,6 +386,32 @@
       <div class="fact reveal d3">
         <div class="ico">✦</div>
         <div><strong>B.E. Computer Science</strong><span>SRM Valliammai Engineering College, 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">How I work</div>
+      <h2>Three habits behind every project</h2>
+    </div>
+    <div class="principles">
+      <div class="principle reveal">
+        <span class="num">01</span>
+        <h3>Build it</h3>
+        <p>I learn best by building real things, not just reading about them.</p>
+      </div>
+      <div class="principle reveal d1">
+        <span class="num">02</span>
+        <h3>Measure it</h3>
+        <p>I check whether it works and put numbers on it: 331 upgrades analysed, 142 API test cases, 50 experiment runs.</p>
+      </div>
+      <div class="principle reveal d2">
+        <span class="num">03</span>
+        <h3>Test it</h3>
+        <p>Manual checks, Postman, JUnit and Selenium, so problems show up before users find them.</p>
       </div>
     </div>
   </div>
