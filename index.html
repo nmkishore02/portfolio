@@ -279,6 +279,31 @@
   .hero .btns { animation-delay: .24s; }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
+  /* Resume preview modal */
+  .modal {
+    position: fixed; inset: 0; z-index: 40; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(5, 5, 10, 0.72); backdrop-filter: blur(4px);
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    width: min(900px, 100%); height: min(86vh, 1000px);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+  }
+  .modal-head strong { font-size: 1rem; }
+  .modal-actions { display: flex; gap: 8px; align-items: center; }
+  .modal-actions .btn { padding: 8px 16px; font-size: 0.9rem; }
+  .modal-close {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    width: 36px; height: 36px; border-radius: 999px; cursor: pointer; font-size: 1rem;
+  }
+  .modal-box iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
+
   /* How I work */
   .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .principle {
@@ -351,8 +376,8 @@
           <a class="btn" href="#contact">Get in touch</a>
         </div>
         <div class="btns">
-          <a class="btn" href="files/resume-general.pdf" download>Resume (general)</a>
-          <a class="btn" href="files/resume-automation.pdf" download>Resume (automation)</a>
+          <button class="btn" type="button" data-pdf="files/resume-general.pdf" data-title="Resume (general)">Resume (general)</button>
+          <button class="btn" type="button" data-pdf="files/resume-automation.pdf" data-title="Resume (automation)">Resume (automation)</button>
         </div>
         <div class="status"><i></i> Open to entry-level roles in Chennai</div>
       </div>
@@ -565,6 +590,19 @@
   </div>
 </footer>
 
+<div class="modal" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong id="resumeTitle">Resume</strong>
+      <div class="modal-actions">
+        <a class="btn primary" id="resumeDownload" href="#" download>Download PDF</a>
+        <button class="modal-close" id="resumeClose" type="button" aria-label="Close preview">✕</button>
+      </div>
+    </div>
+    <iframe id="resumeFrame" title="Resume preview" src="about:blank"></iframe>
+  </div>
+</div>
+
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
 
 <script>
@@ -622,6 +660,31 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { if (s) nav.observe(s); });
   }
+
+  // Resume preview modal
+  var modal = document.getElementById('resumeModal');
+  var frame = document.getElementById('resumeFrame');
+  var dl = document.getElementById('resumeDownload');
+  var titleEl = document.getElementById('resumeTitle');
+  function openResume(pdf, title) {
+    frame.src = pdf + '#view=FitH';
+    dl.href = pdf;
+    dl.setAttribute('download', pdf.split('/').pop());
+    titleEl.textContent = title;
+    modal.classList.add('open');
+  }
+  function closeResume() {
+    modal.classList.remove('open');
+    frame.src = 'about:blank';
+  }
+  document.querySelectorAll('[data-pdf]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openResume(btn.getAttribute('data-pdf'), btn.getAttribute('data-title'));
+    });
+  });
+  document.getElementById('resumeClose').addEventListener('click', closeResume);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeResume(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeResume(); });
 
   // Project filters
   var filters = document.querySelectorAll('.filter');
